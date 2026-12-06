@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/grow-codes-packages/infisical/compare/java-v0.2.1...java-v0.2.2) (2026-12-06)
+
+
+### Dependencies
+
+* **java:** Bump org.apache.maven:apache-maven from 3.10.1 to 3.10.2 in /java in the java group across 1 directory ([#27](https://github.com/grow-codes-packages/infisical/issues/27)) ([cbc92e2](https://github.com/grow-codes-packages/infisical/commit/cbc92e2db33b00a9f55e25a14e474388f675b176))
+
 ## [0.2.1](https://github.com/grow-codes-packages/infisical/compare/java-v0.2.0...java-v0.2.1) (2026-11-25)
 
 
