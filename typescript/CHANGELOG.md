@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2](https://github.com/grow-codes-packages/infisical/compare/typescript-v0.2.1...typescript-v0.2.2) (2026-12-06)
+
+
+### Dependencies
+
+* **typescript:** Bump cross-spawn from 7.0.6 to 7.1.2 in /typescript ([#28](https://github.com/grow-codes-packages/infisical/issues/28)) ([566c8c0](https://github.com/grow-codes-packages/infisical/commit/566c8c0b7aeceb3c99c5b33475c4682a8fcfeb08))
+* **typescript:** Bump the typescript group across 1 directory with 5 updates ([#26](https://github.com/grow-codes-packages/infisical/issues/26)) ([a7fb47c](https://github.com/grow-codes-packages/infisical/commit/a7fb47cdc66e297e6e1572880f2a7153fa9fccf4))
+
 ## [0.2.1](https://github.com/grow-codes-packages/infisical/compare/typescript-v0.2.0...typescript-v0.2.1) (2026-11-25)
 
 

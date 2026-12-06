@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/grow-codes-packages/infisical/compare/rust-v0.2.1...rust-v0.2.2) (2026-12-06)
+
+
+### Dependencies
+
+* **rust:** Bump the rust group across 1 directory with 2 updates ([#23](https://github.com/grow-codes-packages/infisical/issues/23)) ([666c04f](https://github.com/grow-codes-packages/infisical/commit/666c04f7451cadbd7e2e48a9ac24d226ba087350))
+
 ## [0.2.1](https://github.com/grow-codes-packages/infisical/compare/rust-v0.2.0...rust-v0.2.1) (2026-11-25)
 
 
