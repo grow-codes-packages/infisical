@@ -14,6 +14,7 @@ import {
   UnsupportedError,
   ValidationError,
   errorForCode,
+  setResponseHeader,
 } from "./core/index.js";
 
 /** Request header names that carry the Infisical request id (set by the interceptor). */
@@ -140,17 +141,23 @@ class ErrorBodyHandler implements Handler {
         body.length <= MAX_ERROR_BODY ? normaliseErrorBody(body.toString("utf8")) : undefined;
       if (normalised !== undefined) {
         body = Buffer.from(normalised.body, "utf8");
-        headers["content-length"] = String(body.length);
-        delete headers["content-encoding"];
+        // undici 8 `fetch` reads the controller's raw headers: setResponseHeader updates both.
+        setResponseHeader(controller, headers, "content-length", String(body.length));
+        setResponseHeader(controller, headers, "content-encoding", undefined);
         if (normalised.requestId !== undefined && headers[REQUEST_ID_HEADER] === undefined) {
-          headers[REQUEST_ID_HEADER] = normalised.requestId;
+          setResponseHeader(controller, headers, REQUEST_ID_HEADER, normalised.requestId);
         }
         if (
           this.#status === 429 &&
           headers["retry-after"] === undefined &&
           normalised.retryAfterSeconds !== undefined
         ) {
-          headers["retry-after"] = String(normalised.retryAfterSeconds);
+          setResponseHeader(
+            controller,
+            headers,
+            "retry-after",
+            String(normalised.retryAfterSeconds),
+          );
         }
       }
       this.#inner.onResponseStart?.(controller, this.#status, headers, this.#statusMessage);
