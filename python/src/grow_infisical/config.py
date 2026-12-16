@@ -145,7 +145,8 @@ class InfisicalConfig(BaseConfig):
             problems.append("client_secret must not be blank")
         if not isinstance(self.secret_path, str) or not self.secret_path.startswith("/"):
             problems.append("secret_path must start with /")
-        if self.api_version not in ("auto", "v4", "v3"):
+        # str(): the Literal type is not enforced at runtime, so untyped callers need this check.
+        if str(self.api_version) not in ("auto", "v4", "v3"):
             problems.append("api_version must be auto, v4 or v3")
         if problems:
             raise ConfigError(f"config: {'; '.join(problems)}")
